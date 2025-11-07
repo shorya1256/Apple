@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Box - Sorry</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .box {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    background: #ff4d4d;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(255, 0, 0, 0.3);
+    transition: 0.6s;
+    animation: bounce 2s infinite ease-in-out;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .box::before, .box::after {
+    content: "";
+    position: absolute;
+    background: #fff;
+  }
+
+  .box::before {
+    width: 30px;
+    height: 150px;
+    left: 60px;
+  }
+
+  .box::after {
+    width: 150px;
+    height: 30px;
+    top: 60px;
+  }
+
+  .lid {
+    position: absolute;
+    width: 150px;
+    height: 40px;
+    background: #e60000;
+    top: -40px;
+    border-radius: 10px 10px 0 0;
+    transform-origin: bottom center;
+    transition: transform 1s ease;
+  }
+
+  /* "Sorry" message shown after box disappears */
+  .final-message {
+    position: absolute;
+    font-size: 3em;
+    color: white;
+    text-shadow: 0 0 30px rgba(255, 100, 150, 0.8);
+    opacity: 0;
+    transition: opacity 1.5s ease, transform 1.5s ease;
+    transform: translateY(40px);
+  }
+
+  .show-message {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .open .lid {
+    transform: rotateX(150deg);
+  }
+
+  .fade-out {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+</style>
+</head>
+<body>
+  <div class="box" id="giftBox">
+    <div class="lid"></div>
+  </div>
+
+  <div class="final-message" id="sorryMessage">Sorry 💔</div>
+
+  <script>
+    window.addEventListener('load', () => {
+      const box = document.getElementById('giftBox');
+      const message = document.getElementById('sorryMessage');
+
+      // Step 1: Open the box after 1 second
+      setTimeout(() => {
+        box.classList.add('open');
+      }, 1000);
+
+      // Step 2: Remove box (fade it out) after 3 seconds
+      setTimeout(() => {
+        box.classList.add('fade-out');
+      }, 3000);
+
+      // Step 3: Show "Sorry" message after box disappears
+      setTimeout(() => {
+        box.style.display = 'none';
+        message.classList.add('show-message');
+      }, 4500);
+    });
+  </script>
+</body>
+</html>

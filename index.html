@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Apple🍎</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1 {
+    font-size: 4em;
+    color: white;
+    text-shadow: 0 0 20px rgba(255, 0, 100, 0.7);
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #ff4d4d; }
+    to { text-shadow: 0 0 25px #ff0000; }
+  }
+
+  .decor {
+    position: absolute;
+    font-size: 2em;
+    animation: float 6s infinite ease-in-out;
+    opacity: 0.6;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+  }
+
+  a {
+    margin-top: 40px;
+    text-decoration: none;
+    background: white;
+    color: #ff4d4d;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  a:hover {
+    background: #ff4d4d;
+    color: white;
+  }
+</style>
+</head>
+<body>
+  <div class="decor" style="top:10%; left:15%;">🍎</div>
+  <div class="decor" style="top:60%; left:70%;">🍏</div>
+  <div class="decor" style="top:40%; left:40%;">🍎</div>
+
+  <h1>Hello Apple🍎</h1>
+  <a href="page2.html">Open Gift 🎁</a>
+</body>
+</html>
